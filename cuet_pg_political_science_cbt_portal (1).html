@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CUET PG — Political Science (HUQP18) | Mock CBT Practice Portal</title>
+  <!-- Tailwind CSS for clean, responsive government-portal styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* ======================================================================
+       CUSTOM BASE STYLES & ANTI-SELECTION SECURITY CSS
+       ====================================================================== */
+    :root {
+      --nta-navy: #0b3d91;
+      --nta-navy-dark: #072a66;
+      --nta-bg: #f4f6f9;
+      --nta-border: #d1d5db;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--nta-bg);
+      color: #1f2937;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Disable text selection during active exam mode */
+    .exam-secure-mode {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    /* NTA Official Question Palette Button Styles */
+    .palette-btn {
+      width: 38px;
+      height: 36px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.1s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+    }
+    .palette-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .palette-current {
+      outline: 3px solid #f59e0b;
+      outline-offset: 1px;
+    }
+
+    /* NTA Status Colors */
+    .status-not-visited {
+      background-color: #e5e7eb;
+      color: #374151;
+      border: 1px solid #9ca3af;
+    }
+    .status-not-answered {
+      background-color: #dc2626;
+      color: #ffffff;
+      border: 1px solid #991b1b;
+      border-bottom-left-radius: 14px;
+      border-bottom-right-radius: 14px;
+    }
+    .status-answered {
+      background-color: #16a34a;
+      color: #ffffff;
+      border: 1px solid #166534;
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+    }
+    .status-marked {
+      background-color: #7c3aed;
+      color: #ffffff;
+      border: 1px solid #5b21b6;
+      border-radius: 50%;
+    }
+    .status-answered-marked {
+      background-color: #7c3aed;
+      color: #ffffff;
+      border: 1px solid #5b21b6;
+      border-radius: 50%;
+    }
+    .status-answered-marked::after {
+      content: "";
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 11px;
+      height: 11px;
+      background-color: #22c55e;
+      border: 2px solid #ffffff;
+      border-radius: 50%;
+    }
+
+    /* Option Card Hover & Selection */
+    .option-card {
+      transition: all 0.15s ease;
+    }
+    .option-card:hover {
+      background-color: #eff6ff;
+      border-color: #3b82f6;
+    }
+    .option-card.selected {
+      background-color: #dbeafe;
+      border-color: #0b3d91;
+      box-shadow: 0 0 0 1px #0b3d91;
+    }
+
+    /* ======================================================================
+       PRINT STYLESHEET (CLEAN A4 SCORECARD & ANSWER SHEET)
+       ====================================================================== */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-card {
+        border: 1px solid #9ca3af !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin-bottom: 10px !important;
+      }
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ======================================================================
+       CUSTOM MODAL DIALOG (NO browser alert/confirm used)
+       ====================================================================== -->
+  <div id="customModal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-lg shadow-2xl max-w-md w-full border border-gray-300 overflow-hidden">
+      <div class="bg-[#0b3d91] text-white px-5 py-3 font-bold flex items-center justify-between">
+        <span id="modalTitle">Confirmation</span>
+      </div>
+      <div id="modalBody" class="p-5 text-sm text-gray-700 leading-relaxed"></div>
+      <div id="modalFooter" class="bg-gray-50 px-5 py-3 flex justify-end gap-3 border-t border-gray-200"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       SCREEN 1: CANDIDATE REGISTRATION & INSTRUCTIONS SCREEN
+       ====================================================================== -->
+  <div id="screenStart" class="flex-1 flex flex-col">
+    <!-- Official Government Exam Header -->
+    <header class="bg-[#0b3d91] text-white shadow-md border-b-4 border-amber-400">
+      <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full bg-white text-[#0b3d91] font-extrabold flex items-center justify-center text-sm shadow">
+            NTA
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold tracking-wide leading-tight">
+              CUET PG — Political Science (HUQP18)
+            </h1>
+            <p class="text-xs text-blue-100">
+              Official-Style Computer Based Test (CBT) | Mock Practice Portal
+            </p>
+          </div>
+        </div>
+        <div class="text-xs bg-[#072a66] px-3 py-1.5 rounded border border-blue-400/40 font-semibold">
+          Total Questions in Bank: <span id="totalBankBadge" class="text-amber-300">20</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Registration & Instructions Card -->
+    <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-1">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- Left: Instructions Box (2/3 width) -->
+        <section class="lg:col-span-2 bg-white rounded-lg shadow border border-gray-200 overflow-hidden flex flex-col">
+          <div class="bg-gray-100 border-b border-gray-200 px-5 py-3">
+            <h2 class="font-bold text-[#0b3d91] text-base">
+              Please Read the Instructions Carefully
+            </h2>
+          </div>
+          <div class="p-5 text-sm text-gray-700 space-y-4 overflow-y-auto max-h-[520px]">
+            <div>
+              <h3 class="font-bold text-gray-900 mb-1">1. General & Marking Scheme:</h3>
+              <ul class="list-disc pl-5 space-y-1">
+                <li>Each correct answer carries <strong class="text-green-700">+4 marks</strong>.</li>
+                <li>Each incorrect answer incurs a negative marking of <strong class="text-red-700">-1 mark</strong>.</li>
+                <li>Unattempted / unanswered questions carry <strong>0 marks</strong>.</li>
+                <li>The clock runs on the screen. When the timer reaches <code class="font-mono bg-gray-100 px-1 rounded">00:00:00</code>, the test will auto-submit immediately.</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-gray-900 mb-2">2. Question Palette Color Legend:</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-gray-50 p-3 rounded border border-gray-200">
+                <div class="flex items-center gap-3">
+                  <span class="palette-btn status-not-visited shrink-0">1</span>
+                  <span class="text-xs">You have <strong>not visited</strong> the question yet.</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="palette-btn status-not-answered shrink-0">2</span>
+                  <span class="text-xs">You have <strong>not answered</strong> the question.</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="palette-btn status-answered shrink-0">3</span>
+                  <span class="text-xs">You have <strong>answered</strong> the question.</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="palette-btn status-marked shrink-0">4</span>
+                  <span class="text-xs"><strong>Marked for Review</strong> (not answered).</span>
+                </div>
+                <div class="flex items-center gap-3 sm:col-span-2">
+                  <span class="palette-btn status-answered-marked shrink-0">5</span>
+                  <span class="text-xs"><strong>Answered & Marked for Review</strong> (will be evaluated in final score).</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-red-50 border border-red-200 rounded p-3.5 text-red-900">
+              <h3 class="font-bold flex items-center gap-1.5 mb-1">
+                <span>⚠️</span> Critical Anti-Cheat & Security Rules:
+              </h3>
+              <ul class="list-disc pl-5 text-xs space-y-1">
+                <li><strong>Right-click</strong>, copy, cut, paste, and text selection are strictly disabled.</li>
+                <li>Keyboard shortcuts like <code class="font-mono">F12</code>, <code class="font-mono">Ctrl+Shift+I</code>, <code class="font-mono">Ctrl+U</code>, <code class="font-mono">Ctrl+C</code>, and <code class="font-mono">PrintScreen</code> are blocked.</li>
+                <li><strong>Leaving, minimizing, closing the window, switching tabs, or exiting Fullscreen will IMMEDIATELY CANCEL your exam.</strong></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right: Candidate Login Form (1/3 width) -->
+        <aside class="bg-white rounded-lg shadow border border-gray-200 overflow-hidden flex flex-col">
+          <div class="bg-[#0b3d91] text-white px-5 py-3">
+            <h2 class="font-bold text-base">Candidate Details</h2>
+          </div>
+          <form id="startForm" class="p-5 space-y-4 flex-1 flex flex-col">
+            <div>
+              <label for="candidateNameInput" class="block text-xs font-bold text-gray-700 mb-1">
+                Candidate Full Name <span class="text-red-600">*</span>
+              </label>
+              <input
+                type="text"
+                id="candidateNameInput"
+                required
+                placeholder="e.g., Rahul Sharma"
+                class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-[#0b3d91] focus:ring-1 focus:ring-[#0b3d91]"
+              />
+            </div>
+
+            <div>
+              <label for="candidateRollInput" class="block text-xs font-bold text-gray-700 mb-1">
+                Roll / Registration ID <span class="text-gray-400 font-normal">(Optional)</span>
+              </label>
+              <input
+                type="text"
+                id="candidateRollInput"
+                placeholder="Auto-generated if left blank"
+                class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-[#0b3d91] focus:ring-1 focus:ring-[#0b3d91]"
+              />
+            </div>
+
+            <div>
+              <label for="examDurationSelect" class="block text-xs font-bold text-gray-700 mb-1">
+                Select Exam Duration
+              </label>
+              <select
+                id="examDurationSelect"
+                class="w-full border border-gray-300 rounded px-3 py-2 text-sm bg-white focus:outline-none focus:border-[#0b3d91]"
+              >
+                <option value="15">15 Minutes (Quick Practice)</option>
+                <option value="30" selected>30 Minutes (Standard Practice)</option>
+                <option value="60">60 Minutes (Extended)</option>
+                <option value="105">105 Minutes (Official CUET PG)</option>
+              </select>
+            </div>
+
+            <div class="pt-2">
+              <label class="flex items-start gap-2.5 cursor-pointer bg-amber-50 border border-amber-200 p-3 rounded">
+                <input
+                  type="checkbox"
+                  id="securityAgreeCheckbox"
+                  class="mt-0.5 w-4 h-4 accent-[#0b3d91] shrink-0"
+                />
+                <span class="text-xs text-gray-800 leading-snug">
+                  I understand that right-click is disabled and leaving, closing, or switching this window will <strong>immediately CANCEL</strong> the exam.
+                </span>
+              </label>
+            </div>
+
+            <div id="startErrorMsg" class="hidden text-xs text-red-600 font-semibold bg-red-50 border border-red-200 p-2 rounded"></div>
+
+            <button
+              type="submit"
+              class="mt-auto w-full bg-[#16a34a] hover:bg-[#15803d] text-white font-bold py-2.5 px-4 rounded shadow transition text-sm tracking-wide cursor-pointer"
+            >
+              START TEST &rarr;
+            </button>
+          </form>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- ======================================================================
+       SCREEN 2: LIVE CBT EXAM SCREEN
+       ====================================================================== -->
+  <div id="screenExam" class="hidden flex-1 flex flex-col exam-secure-mode h-screen overflow-hidden">
+    <!-- Top Bar -->
+    <header class="bg-[#0b3d91] text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow shrink-0 border-b-2 border-amber-400">
+      <div class="flex items-center gap-3">
+        <div class="font-bold text-sm sm:text-base tracking-wide">
+          CUET PG — Political Science (HUQP18)
+        </div>
+        <span class="hidden md:inline-block text-xs bg-[#072a66] px-2.5 py-0.5 rounded text-blue-100">
+          Candidate: <strong id="topCandidateName" class="text-white">-</strong>
+        </span>
+      </div>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 bg-[#072a66] px-3 py-1 rounded border border-blue-400/50">
+          <span class="text-xs text-blue-200">Time Left:</span>
+          <span id="examTimerDisplay" class="font-mono font-bold text-sm sm:text-base text-amber-300">00:30:00</span>
+        </div>
+        <button
+          type="button"
+          id="btnFullscreen"
+          class="bg-blue-700 hover:bg-blue-600 text-white text-xs font-semibold px-3 py-1.5 rounded border border-blue-400/40 cursor-pointer"
+        >
+          Fullscreen
+        </button>
+        <button
+          type="button"
+          id="btnTopSubmit"
+          class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-1.5 rounded shadow cursor-pointer"
+        >
+          Submit Exam
+        </button>
+      </div>
+    </header>
+
+    <!-- Main CBT Body: Left 70% Question Area + Right 30% Palette Sidebar -->
+    <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+      
+      <!-- LEFT: Question Area -->
+      <section class="w-full lg:w-[72%] flex flex-col bg-white border-r border-gray-300 overflow-hidden">
+        <!-- Question Header Bar -->
+        <div class="bg-gray-100 border-b border-gray-300 px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-3">
+            <span class="font-bold text-[#0b3d91] text-base">
+              Question No. <span id="currentQNumber">1</span>
+            </span>
+            <span id="currentQTopic" class="text-xs font-semibold bg-blue-100 text-[#0b3d91] px-2.5 py-0.5 rounded-full border border-blue-200">
+              Topic
+            </span>
+          </div>
+          <div class="text-xs font-semibold flex items-center gap-2">
+            <span class="text-green-700 bg-green-50 border border-green-200 px-2 py-0.5 rounded">+4 Correct</span>
+            <span class="text-red-700 bg-red-50 border border-red-200 px-2 py-0.5 rounded">-1 Wrong</span>
+          </div>
+        </div>
+
+        <!-- Question Text & Options (Scrollable) -->
+        <div class="flex-1 overflow-y-auto p-5 sm:p-7">
+          <p id="currentQText" class="text-base sm:text-lg font-medium text-gray-900 leading-relaxed mb-6">
+            Question text loads here...
+          </p>
+
+          <div id="optionsContainer" class="space-y-3 max-w-3xl">
+            <!-- Dynamically injected radio cards A, B, C, D -->
+          </div>
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="bg-gray-100 border-t border-gray-300 px-4 py-3 flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              id="btnMarkReview"
+              class="bg-[#7c3aed] hover:bg-[#6d28d9] text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded shadow-sm cursor-pointer"
+            >
+              Mark for Review & Next
+            </button>
+            <button
+              type="button"
+              id="btnClearResponse"
+              class="bg-white hover:bg-gray-50 text-gray-800 border border-gray-400 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded cursor-pointer"
+            >
+              Clear Response
+            </button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="btnPrevious"
+              class="bg-gray-600 hover:bg-gray-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded cursor-pointer"
+            >
+              &larr; Previous
+            </button>
+            <button
+              type="button"
+              id="btnSaveNext"
+              class="bg-[#16a34a] hover:bg-[#15803d] text-white text-xs sm:text-sm font-bold px-5 py-2 rounded shadow cursor-pointer"
+            >
+              Save & Next &rarr;
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: Candidate Summary & Question Palette Sidebar -->
+      <aside class="w-full lg:w-[28%] bg-[#f4f6f9] flex flex-col overflow-hidden border-t lg:border-t-0 border-gray-300">
+        <!-- Candidate Badge -->
+        <div class="bg-white p-3 border-b border-gray-300 flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-full bg-[#0b3d91] text-white font-bold flex items-center justify-center text-sm">
+            👤
+          </div>
+          <div class="min-w-0">
+            <div id="sidebarCandidateName" class="font-bold text-sm text-gray-900 truncate">Candidate</div>
+            <div class="text-xs text-gray-500">Roll ID: <span id="sidebarCandidateRoll" class="font-mono">-</span></div>
+          </div>
+        </div>
+
+        <!-- Live Stats Counts -->
+        <div class="bg-white px-3 py-2.5 border-b border-gray-300 grid grid-cols-2 gap-2 text-xs shrink-0">
+          <div class="flex items-center gap-2">
+            <span id="statAnswered" class="w-6 h-6 rounded bg-[#16a34a] text-white font-bold flex items-center justify-center">0</span>
+            <span>Answered</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="statNotAnswered" class="w-6 h-6 rounded bg-[#dc2626] text-white font-bold flex items-center justify-center">0</span>
+            <span>Not Answered</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="statMarked" class="w-6 h-6 rounded-full bg-[#7c3aed] text-white font-bold flex items-center justify-center">0</span>
+            <span>Marked Review</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="statNotVisited" class="w-6 h-6 rounded bg-[#e5e7eb] text-gray-800 border border-gray-400 font-bold flex items-center justify-center">0</span>
+            <span>Not Visited</span>
+          </div>
+        </div>
+
+        <!-- Question Palette Grid -->
+        <div class="flex-1 overflow-y-auto p-3">
+          <div class="text-xs font-bold text-[#0b3d91] uppercase tracking-wider mb-2">
+            Question Palette
+          </div>
+          <div id="questionPaletteGrid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2">
+            <!-- Dynamically populated buttons 1..N -->
+          </div>
+        </div>
+
+        <!-- Bottom Submit Button in Sidebar -->
+        <div class="p-3 bg-white border-t border-gray-300 shrink-0">
+          <button
+            type="button"
+            id="btnSidebarSubmit"
+            class="w-full bg-[#0b3d91] hover:bg-[#072a66] text-white font-bold py-2.5 rounded text-sm shadow cursor-pointer"
+          >
+            Final Submit Test
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       SCREEN 3: EXAM CANCELLED SCREEN (CRITICAL ANTI-CHEAT)
+       ====================================================================== -->
+  <div id="screenCancelled" class="hidden fixed inset-0 z-50 bg-red-900 text-white flex items-center justify-center p-4">
+    <div class="bg-white text-gray-900 rounded-xl shadow-2xl max-w-lg w-full overflow-hidden border-4 border-red-600">
+      <div class="bg-red-600 text-white px-6 py-5 text-center">
+        <div class="text-5xl mb-2">🚫</div>
+        <h2 class="text-2xl font-extrabold tracking-wide uppercase">EXAM CANCELLED</h2>
+        <p class="text-sm text-red-100 mt-1">Security Violation Detected</p>
+      </div>
+      <div class="p-6 space-y-3 text-sm">
+        <p class="text-gray-700 leading-relaxed">
+          Your Computer-Based Test session has been <strong>immediately terminated and cancelled</strong> due to a violation of exam security rules.
+        </p>
+        <div class="bg-red-50 border border-red-200 rounded-lg p-4 space-y-1.5 text-xs">
+          <div><strong class="text-gray-700">Candidate Name:</strong> <span id="cancelCandidateName" class="font-semibold">-</span></div>
+          <div><strong class="text-gray-700">Roll / ID:</strong> <span id="cancelCandidateRoll" class="font-mono">-</span></div>
+          <div><strong class="text-gray-700">Violation Reason:</strong> <span id="cancelReason" class="text-red-700 font-bold">-</span></div>
+          <div><strong class="text-gray-700">Timestamp:</strong> <span id="cancelTimestamp" class="font-mono">-</span></div>
+        </div>
+        <button
+          type="button"
+          id="btnRestartAfterCancel"
+          class="w-full mt-4 bg-[#0b3d91] hover:bg-[#072a66] text-white font-bold py-2.5 rounded shadow cursor-pointer"
+        >
+          Restart Practice Test
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       SCREEN 4: RESULT, ANALYTICS & PRINT SCREEN
+       ====================================================================== -->
+  <div id="screenResult" class="hidden flex-1 flex flex-col">
+    <!-- Result Header -->
+    <header class="bg-[#0b3d91] text-white px-4 py-4 shadow border-b-4 border-amber-400">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div>
+          <h1 class="text-xl font-bold tracking-wide">CUET PG — Political Science (HUQP18)</h1>
+          <p class="text-xs text-blue-100">Official Practice Test Scorecard & Detailed Answer Review</p>
+        </div>
+        <div class="flex items-center gap-2 no-print">
+          <button
+            type="button"
+            id="btnPrintResult"
+            class="bg-amber-400 hover:bg-amber-500 text-gray-900 font-bold text-xs sm:text-sm px-4 py-2 rounded shadow cursor-pointer"
+          >
+            🖨 Print Result / Answer Key
+          </button>
+          <button
+            type="button"
+            id="btnRetakeTest"
+            class="bg-white hover:bg-gray-100 text-[#0b3d91] font-bold text-xs sm:text-sm px-4 py-2 rounded shadow cursor-pointer"
+          >
+            Retake Test
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+      <!-- Summary KPI Cards -->
+      <section class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="bg-white p-4 rounded-lg shadow border border-gray-200 col-span-2 md:col-span-3 lg:col-span-2 print-card">
+          <div class="text-xs text-gray-500 uppercase font-bold">Candidate</div>
+          <div id="resCandidateName" class="text-lg font-extrabold text-[#0b3d91] truncate mt-0.5">-</div>
+          <div class="text-xs text-gray-600 mt-1">Roll ID: <span id="resCandidateRoll" class="font-mono">-</span> | Time Taken: <span id="resTimeTaken" class="font-semibold">-</span></div>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow border border-gray-200 print-card">
+          <div class="text-xs text-gray-500 uppercase font-bold">Total Score</div>
+          <div id="resTotalScore" class="text-2xl font-extrabold text-gray-900 mt-0.5">0 / 80</div>
+          <div id="resPassBadge" class="text-[11px] font-bold mt-1 text-green-700">-</div>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow border border-gray-200 print-card">
+          <div class="text-xs text-gray-500 uppercase font-bold">Accuracy</div>
+          <div id="resAccuracy" class="text-2xl font-extrabold text-blue-700 mt-0.5">0%</div>
+          <div class="text-[11px] text-gray-500 mt-1">of attempted</div>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow border border-green-200 bg-green-50/40 print-card">
+          <div class="text-xs text-green-700 uppercase font-bold">Correct (+4)</div>
+          <div id="resCorrectCount" class="text-2xl font-extrabold text-green-700 mt-0.5">0</div>
+          <div id="resCorrectMarks" class="text-[11px] text-green-700 mt-1">+0 marks</div>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow border border-red-200 bg-red-50/40 print-card">
+          <div class="text-xs text-red-700 uppercase font-bold">Wrong (-1) / Skip</div>
+          <div class="text-2xl font-extrabold text-red-700 mt-0.5">
+            <span id="resWrongCount">0</span> <span class="text-sm text-gray-400 font-normal">/</span> <span id="resSkipCount" class="text-gray-600 text-lg">0</span>
+          </div>
+          <div id="resWrongMarks" class="text-[11px] text-red-700 mt-1">0 marks</div>
+        </div>
+      </section>
+
+      <!-- Section-wise Accuracy Breakdown -->
+      <section class="bg-white rounded-lg shadow border border-gray-200 overflow-hidden print-card">
+        <div class="bg-gray-100 border-b border-gray-200 px-5 py-2.5 font-bold text-[#0b3d91] text-sm">
+          Topic-Wise Performance Breakdown
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-gray-50 text-xs uppercase text-gray-600 border-b">
+              <tr>
+                <th class="px-5 py-2.5">Topic</th>
+                <th class="px-4 py-2.5 text-center">Total</th>
+                <th class="px-4 py-2.5 text-center text-green-700">Correct</th>
+                <th class="px-4 py-2.5 text-center text-red-700">Wrong</th>
+                <th class="px-4 py-2.5 text-center">Unattempted</th>
+                <th class="px-4 py-2.5 text-right">Accuracy</th>
+              </tr>
+            </thead>
+            <tbody id="topicBreakdownBody" class="divide-y divide-gray-200">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Filter Buttons & Answer Review -->
+      <section class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 no-print">
+          <h2 class="font-bold text-lg text-[#0b3d91]">Detailed Answer Key & Explanations</h2>
+          <div class="flex flex-wrap gap-2">
+            <button data-filter="all" class="filter-btn bg-[#0b3d91] text-white text-xs font-bold px-3.5 py-1.5 rounded cursor-pointer">All Questions</button>
+            <button data-filter="correct" class="filter-btn bg-white border border-gray-300 text-gray-700 text-xs font-bold px-3.5 py-1.5 rounded cursor-pointer">Correct Only</button>
+            <button data-filter="incorrect" class="filter-btn bg-white border border-gray-300 text-gray-700 text-xs font-bold px-3.5 py-1.5 rounded cursor-pointer">Incorrect Only</button>
+            <button data-filter="unattempted" class="filter-btn bg-white border border-gray-300 text-gray-700 text-xs font-bold px-3.5 py-1.5 rounded cursor-pointer">Unattempted Only</button>
+          </div>
+        </div>
+        <div id="reviewContainer" class="space-y-4">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    /* ========================================================================
+       1. QUESTION BANK DATA SECTION
+       ------------------------------------------------------------------------
+       HOW TO ADD MORE QUESTIONS:
+       Simply copy any { id, topic, q, options, ans, exp } block below and paste
+       it at the end of the QUESTION_BANK array.
+       - id: Unique number (1, 2, 3, ...).
+       - topic: Subject category name (used for topic-wise analytics).
+       - q: Question text.
+       - options: Array of exactly 4 strings [A, B, C, D].
+       - ans: Zero-based index of the correct option (0=A, 1=B, 2=C, 3=D).
+       - exp: Detailed explanation shown in the final Answer Review.
+       ======================================================================== */
+    const QUESTION_BANK = [
+      {
+        id: 1,
+        topic: "Western Political Thought",
+        q: "Who among the following defined justice as 'giving to each man his due' in 'The Republic'?",
+        options: ["Thrasymachus", "Cephalus", "Plato", "Aristotle"],
+        ans: 1,
+        exp: "In Plato's 'The Republic', Cephalus defines justice as telling the truth and paying one's debts (later restated by Polemarchus as giving every man his due)."
+      },
+      {
+        id: 2,
+        topic: "Political Theory",
+        q: "The concept of 'Veil of Ignorance' is associated with which political philosopher?",
+        options: ["Robert Nozick", "John Rawls", "Amartya Sen", "Michael Sandel"],
+        ans: 1,
+        exp: "John Rawls introduced the 'Veil of Ignorance' in 'A Theory of Justice' (1971) to explain how fair principles of justice can be chosen in the Original Position."
+      },
+      {
+        id: 3,
+        topic: "Western Political Thought",
+        q: "Which thinker is known for the concept of 'Positive Liberty' and 'Negative Liberty'?",
+        options: ["Isaiah Berlin", "John Stuart Mill", "Thomas Hobbes", "Jeremy Bentham"],
+        ans: 0,
+        exp: "Isaiah Berlin famously distinguished between Negative Liberty ('freedom from') and Positive Liberty ('freedom to') in his 1958 essay 'Two Concepts of Liberty'."
+      },
+      {
+        id: 4,
+        topic: "Indian Political Thought",
+        q: "In Kautilya's 'Arthashastra', the 'Saptanga Theory' refers to the seven elements of the:",
+        options: ["Judiciary", "State", "Military", "Economy"],
+        ans: 1,
+        exp: "Kautilya's Saptanga Theory lists seven organs of the State: Swami, Amatya, Janapada, Durga, Kosha, Danda, and Mitra."
+      },
+      {
+        id: 5,
+        topic: "Indian Political Thought",
+        q: "Who authored the famous book 'Annihilation of Caste'?",
+        options: ["Mahatma Gandhi", "Jyotirao Phule", "Dr. B.R. Ambedkar", "Periyar E.V. Ramasamy"],
+        ans: 2,
+        exp: "Dr. B.R. Ambedkar wrote 'Annihilation of Caste' in 1936 as an undelivered speech critiquing the caste system and Hindu social order."
+      },
+      {
+        id: 6,
+        topic: "Indian Constitution & Polity",
+        q: "Which Article of the Indian Constitution is known as the 'Heart and Soul of the Constitution' according to Dr. B.R. Ambedkar?",
+        options: ["Article 14", "Article 19", "Article 21", "Article 32"],
+        ans: 3,
+        exp: "Article 32 provides the Right to Constitutional Remedies, enabling citizens to move the Supreme Court directly for enforcement of Fundamental Rights."
+      },
+      {
+        id: 7,
+        topic: "Indian Constitution & Polity",
+        q: "The 'Basic Structure Doctrine' was propounded by the Supreme Court of India in which landmark case?",
+        options: ["Golaknath Case (1967)", "Kesavananda Bharati Case (1973)", "Minerva Mills Case (1980)", "Maneka Gandhi Case (1978)"],
+        ans: 1,
+        exp: "In Kesavananda Bharati v. State of Kerala (1973), a 13-judge bench held that Parliament cannot alter the 'Basic Structure' of the Constitution."
+      },
+      {
+        id: 8,
+        topic: "Indian Constitution & Polity",
+        q: "Which Constitutional Amendment Act introduced Panchayati Raj institutions in India?",
+        options: ["42nd Amendment", "44th Amendment", "73rd Amendment", "74th Amendment"],
+        ans: 2,
+        exp: "The 73rd Constitutional Amendment Act, 1992 added Part IX and the 11th Schedule to the Constitution, giving constitutional status to Panchayati Raj."
+      },
+      {
+        id: 9,
+        topic: "International Relations",
+        q: "Who is considered the founding father of Classical Realism in International Relations with the book 'Politics Among Nations'?",
+        options: ["Kenneth Waltz", "Hans J. Morgenthau", "E.H. Carr", "John Mearsheimer"],
+        ans: 1,
+        exp: "Hans J. Morgenthau published 'Politics Among Nations' (1948), outlining the six principles of political realism centered on interest defined in terms of power."
+      },
+      {
+        id: 10,
+        topic: "International Relations",
+        q: "Which theory of International Relations argues that 'Anarchy is what states make of it'?",
+        options: ["Neorealism", "Neoliberalism", "Social Constructivism", "Marxism"],
+        ans: 2,
+        exp: "Alexander Wendt coined the phrase 'Anarchy is what states make of it' (1992), a foundational argument of Social Constructivism."
+      },
+      {
+        id: 11,
+        topic: "International Relations",
+        q: "The concept of 'Complex Interdependence' was introduced by:",
+        options: ["Robert Keohane and Joseph Nye", "Immanuel Wallerstein", "Susan Strange", "Hedley Bull"],
+        ans: 0,
+        exp: "Robert Keohane and Joseph Nye developed 'Complex Interdependence' in 'Power and Interdependence' (1977) as a liberal challenge to realism."
+      },
+      {
+        id: 12,
+        topic: "Comparative Politics",
+        q: "Who developed the 'Input-Output' (Systems) approach in Political Science?",
+        options: ["Gabriel Almond", "David Easton", "Lucian Pye", "Robert Dahl"],
+        ans: 1,
+        exp: "David Easton introduced the Systems Theory ('input-output analysis') viewing the political system as the 'authoritative allocation of values'."
+      },
+      {
+        id: 13,
+        topic: "Comparative Politics",
+        q: "According to Maurice Duverger's Law, a single-member district plurality (First-Past-the-Post) system tends to produce a:",
+        options: ["Multi-party system", "Two-party system", "One-party system", "Coalition system"],
+        ans: 1,
+        exp: "Duverger's Law states that simple-majority single-ballot electoral systems favor a two-party system due to mechanical and psychological effects."
+      },
+      {
+        id: 14,
+        topic: "Public Administration",
+        q: "Who coined the famous acronym 'POSDCORB' to describe the functions of a chief executive?",
+        options: ["Henri Fayol", "Luther Gulick", "Max Weber", "Herbert Simon"],
+        ans: 1,
+        exp: "Luther Gulick coined POSDCORB (Planning, Organizing, Staffing, Directing, Coordinating, Reporting, Budgeting) in 1937."
+      },
+      {
+        id: 15,
+        topic: "Public Administration",
+        q: "The concept of 'Bounded Rationality' in decision-making was given by:",
+        options: ["F.W. Taylor", "Elton Mayo", "Herbert Simon", "Chester Barnard"],
+        ans: 2,
+        exp: "Herbert Simon introduced 'Bounded Rationality' and 'satisficing' in his Nobel Prize-winning work 'Administrative Behavior'."
+      },
+      {
+        id: 16,
+        topic: "Political Theory",
+        q: "The idea of 'Hegemony' as ideological leadership by consent was developed by:",
+        options: ["Karl Marx", "Antonio Gramsci", "Louis Althusser", "Vladimir Lenin"],
+        ans: 1,
+        exp: "Antonio Gramsci developed the theory of cultural/ideological hegemony in his 'Prison Notebooks'."
+      },
+      {
+        id: 17,
+        topic: "Western Political Thought",
+        q: "Which book was written by Jean-Jacques Rousseau?",
+        options: ["Leviathan", "Two Treatises of Government", "The Social Contract", "On Liberty"],
+        ans: 2,
+        exp: "Jean-Jacques Rousseau wrote 'The Social Contract' (1762), opening with 'Man is born free, and everywhere he is in chains.'"
+      },
+      {
+        id: 18,
+        topic: "Indian Political Thought",
+        q: "M.N. Roy is best known in Indian Political Thought for propounding the philosophy of:",
+        options: ["Integral Humanism", "Radical Humanism", "Sarvodaya", "Total Revolution"],
+        ans: 1,
+        exp: "M.N. Roy evolved from Marxism to 'Radical Humanism' (or New Humanism), emphasizing individual freedom and partyless democracy."
+      },
+      {
+        id: 19,
+        topic: "Indian Constitution & Polity",
+        q: "Which schedule of the Indian Constitution deals with the allocation of seats in the Rajya Sabha?",
+        options: ["Third Schedule", "Fourth Schedule", "Seventh Schedule", "Tenth Schedule"],
+        ans: 1,
+        exp: "The Fourth Schedule of the Indian Constitution specifies the allocation of seats to States and Union Territories in the Council of States (Rajya Sabha)."
+      },
+      {
+        id: 20,
+        topic: "International Relations",
+        q: "In which year was the Treaty of Westphalia signed, marking the origin of the modern sovereign state system?",
+        options: ["1618", "1648", "1789", "1815"],
+        ans: 1,
+        exp: "The Peace of Westphalia (1648) ended the Thirty Years' War and established the principle of state sovereignty in International Relations."
+      }
+    ];
+
+    /* ========================================================================
+       2. CONFIGURATION SECTION
+       ======================================================================== */
+    const EXAM_CONFIG = {
+      title: "CUET PG — Political Science (HUQP18)",
+      defaultDurationMinutes: 30,
+      marksCorrect: 4,
+      marksWrong: -1,
+      marksUnattempted: 0,
+      passingPercentage: 40
+    };
+
+    /* ========================================================================
+       3. STATE & STORAGE ENGINE
+       ======================================================================== */
+    const examState = {
+      candidateName: "",
+      candidateRoll: "",
+      durationMinutes: EXAM_CONFIG.defaultDurationMinutes,
+      totalSeconds: 0,
+      secondsRemaining: 0,
+      currentIndex: 0,
+      responses: [],        // Array of 0..3 or null
+      statuses: [],         // 'not-visited' | 'not-answered' | 'answered' | 'marked' | 'answered-marked'
+      isExamActive: false,
+      isCancelled: false,
+      timerInterval: null
+    };
+
+    // DOM Cache
+    const dom = {
+      totalBankBadge: document.getElementById("totalBankBadge"),
+      screenStart: document.getElementById("screenStart"),
+      screenExam: document.getElementById("screenExam"),
+      screenCancelled: document.getElementById("screenCancelled"),
+      screenResult: document.getElementById("screenResult"),
+      startForm: document.getElementById("startForm"),
+      candidateNameInput: document.getElementById("candidateNameInput"),
+      candidateRollInput: document.getElementById("candidateRollInput"),
+      examDurationSelect: document.getElementById("examDurationSelect"),
+      securityAgreeCheckbox: document.getElementById("securityAgreeCheckbox"),
+      startErrorMsg: document.getElementById("startErrorMsg"),
+      topCandidateName: document.getElementById("topCandidateName"),
+      sidebarCandidateName: document.getElementById("sidebarCandidateName"),
+      sidebarCandidateRoll: document.getElementById("sidebarCandidateRoll"),
+      examTimerDisplay: document.getElementById("examTimerDisplay"),
+      currentQNumber: document.getElementById("currentQNumber"),
+      currentQTopic: document.getElementById("currentQTopic"),
+      currentQText: document.getElementById("currentQText"),
+      optionsContainer: document.getElementById("optionsContainer"),
+      questionPaletteGrid: document.getElementById("questionPaletteGrid"),
+      statAnswered: document.getElementById("statAnswered"),
+      statNotAnswered: document.getElementById("statNotAnswered"),
+      statMarked: document.getElementById("statMarked"),
+      statNotVisited: document.getElementById("statNotVisited"),
+      customModal: document.getElementById("customModal"),
+      modalTitle: document.getElementById("modalTitle"),
+      modalBody: document.getElementById("modalBody"),
+      modalFooter: document.getElementById("modalFooter")
+    };
+
+    dom.totalBankBadge.textContent = QUESTION_BANK.length;
+
+    /* ========================================================================
+       4. ANTI-CHEAT & SECURITY ENGINE
+       ------------------------------------------------------------------------
+       Strictly disables right-click, copy/cut/paste, DevTools shortcuts, and
+       IMMEDIATELY cancels the exam if the user leaves/switches the window,
+       loses focus, or exits fullscreen during an active test.
+       ======================================================================== */
+    function cancelExamDueToViolation(reason) {
+      if (!examState.isExamActive || examState.isCancelled) return;
+      examState.isExamActive = false;
+      examState.isCancelled = true;
+      clearInterval(examState.timerInterval);
+
+      // Exit fullscreen safely if active
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+
+      document.getElementById("cancelCandidateName").textContent = examState.candidateName;
+      document.getElementById("cancelCandidateRoll").textContent = examState.candidateRoll;
+      document.getElementById("cancelReason").textContent = reason;
+      document.getElementById("cancelTimestamp").textContent = new Date().toLocaleString();
+
+      dom.screenExam.classList.add("hidden");
+      dom.screenCancelled.classList.remove("hidden");
+    }
+
+    // Disable Right-Click globally
+    document.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+      return false;
+    });
+
+    // Disable Copy / Cut / Paste during active exam
+    ["copy", "cut", "paste"].forEach((evt) => {
+      document.addEventListener(evt, (e) => {
+        if (examState.isExamActive) e.preventDefault();
+      });
+    });
+
+    // Block DevTools, View Source, Copy/Paste, and PrintScreen shortcuts
+    document.addEventListener("keydown", (e) => {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && (key === "i" || key === "j" || key === "c")) ||
+        (e.ctrlKey && (key === "u" || key === "c" || key === "v" || key === "x" || key === "s" || key === "p")) ||
+        e.key === "PrintScreen"
+      ) {
+        if (examState.isExamActive || key === "u" || e.key === "F12") {
+          e.preventDefault();
+        }
+      }
+    });
+
+    // Detect Tab Switching / Minimizing
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && examState.isExamActive) {
+        cancelExamDueToViolation("Window minimized or tab switched.");
+      }
+    });
+
+    // Detect Window Blur (switching to another application/window)
+    window.addEventListener("blur", () => {
+      if (examState.isExamActive) {
+        cancelExamDueToViolation("Window lost focus / user left exam window.");
+      }
+    });
+
+    // Detect Exiting Fullscreen Mode
+    document.addEventListener("fullscreenchange", () => {
+      if (!document.fullscreenElement && examState.isExamActive) {
+        cancelExamDueToViolation("Exited mandatory fullscreen mode.");
+      }
+    });
+
+    // Warn on browser tab close / reload
+    window.addEventListener("beforeunload", (e) => {
+      if (examState.isExamActive) {
+        e.preventDefault();
+        e.returnValue = "Closing this window will cancel your exam.";
+      }
+    });
+
+    /* ========================================================================
+       5. EXAM UI & NAVIGATION ENGINE
+       ======================================================================== */
+    function formatTime(sec) {
+      const h = String(Math.floor(sec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${h}:${m}:${s}`;
+    }
+
+    function showModal(title, bodyHtml, buttons) {
+      dom.modalTitle.textContent = title;
+      dom.modalBody.innerHTML = bodyHtml;
+      dom.modalFooter.innerHTML = "";
+      buttons.forEach((btn) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = btn.className;
+        b.textContent = btn.text;
+        b.onclick = () => {
+          dom.customModal.classList.add("hidden");
+          if (btn.onClick) btn.onClick();
+        };
+        dom.modalFooter.appendChild(b);
+      });
+      dom.customModal.classList.remove("hidden");
+    }
+
+    function startExam() {
+      const name = dom.candidateNameInput.value.trim();
+      if (!name) {
+        dom.startErrorMsg.textContent = "Please enter Candidate Full Name to begin.";
+        dom.startErrorMsg.classList.remove("hidden");
+        return;
+      }
+      if (!dom.securityAgreeCheckbox.checked) {
+        dom.startErrorMsg.textContent = "Please accept the mandatory security checkbox to continue.";
+        dom.startErrorMsg.classList.remove("hidden");
+        return;
+      }
+      dom.startErrorMsg.classList.add("hidden");
+
+      examState.candidateName = name;
+      examState.candidateRoll = dom.candidateRollInput.value.trim() || `CUET-${Math.floor(100000 + Math.random() * 900000)}`;
+      examState.durationMinutes = parseInt(dom.examDurationSelect.value, 10);
+      examState.totalSeconds = examState.durationMinutes * 60;
+      examState.secondsRemaining = examState.totalSeconds;
+      examState.currentIndex = 0;
+      examState.responses = new Array(QUESTION_BANK.length).fill(null);
+      examState.statuses = new Array(QUESTION_BANK.length).fill("not-visited");
+      examState.statuses[0] = "not-answered";
+      examState.isCancelled = false;
+      examState.isExamActive = true;
+
+      dom.topCandidateName.textContent = examState.candidateName;
+      dom.sidebarCandidateName.textContent = examState.candidateName;
+      dom.sidebarCandidateRoll.textContent = examState.candidateRoll;
+
+      dom.screenStart.classList.add("hidden");
+      dom.screenResult.classList.add("hidden");
+      dom.screenCancelled.classList.add("hidden");
+      dom.screenExam.classList.remove("hidden");
+
+      // Attempt Fullscreen
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      }
+
+      renderQuestion();
+      renderPalette();
+      startTimer();
+    }
+
+    function startTimer() {
+      clearInterval(examState.timerInterval);
+      dom.examTimerDisplay.textContent = formatTime(examState.secondsRemaining);
+      dom.examTimerDisplay.className = "font-mono font-bold text-sm sm:text-base text-amber-300";
+
+      examState.timerInterval = setInterval(() => {
+        if (!examState.isExamActive) return;
+        examState.secondsRemaining--;
+        dom.examTimerDisplay.textContent = formatTime(examState.secondsRemaining);
+
+        if (examState.secondsRemaining <= 300) {
+          dom.examTimerDisplay.className = "font-mono font-bold text-sm sm:text-base text-red-400 animate-pulse";
+        }
+        if (examState.secondsRemaining <= 0) {
+          clearInterval(examState.timerInterval);
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function renderQuestion() {
+      const qObj = QUESTION_BANK[examState.currentIndex];
+      dom.currentQNumber.textContent = examState.currentIndex + 1;
+      dom.currentQTopic.textContent = qObj.topic;
+      dom.currentQText.textContent = qObj.q;
+
+      const selectedIdx = examState.responses[examState.currentIndex];
+      const labels = ["A", "B", "C", "D"];
+      dom.optionsContainer.innerHTML = "";
+
+      qObj.options.forEach((optText, idx) => {
+        const isChecked = selectedIdx === idx;
+        const card = document.createElement("label");
+        card.className = `option-card flex items-start gap-3 p-3.5 rounded-lg border-2 cursor-pointer ${
+          isChecked ? "selected border-[#0b3d91]" : "border-gray-200 bg-white"
+        }`;
+        card.innerHTML = `
+          <input type="radio" name="cbtOption" value="${idx}" ${isChecked ? "checked" : ""} class="mt-1 w-4 h-4 accent-[#0b3d91] shrink-0" />
+          <span class="font-bold text-[#0b3d91] text-sm mt-0.5">${labels[idx]}.</span>
+          <span class="text-sm sm:text-base text-gray-800 leading-snug">${optText}</span>
+        `;
+        card.addEventListener("change", () => {
+          examState.responses[examState.currentIndex] = idx;
+          renderQuestion();
+        });
+        dom.optionsContainer.appendChild(card);
+      });
+
+      document.getElementById("btnPrevious").disabled = examState.currentIndex === 0;
+    }
+
+    function renderPalette() {
+      dom.questionPaletteGrid.innerHTML = "";
+      let answered = 0, notAnswered = 0, marked = 0, notVisited = 0;
+
+      QUESTION_BANK.forEach((_, idx) => {
+        const st = examState.statuses[idx];
+        if (st === "answered") answered++;
+        else if (st === "not-answered") notAnswered++;
+        else if (st === "marked" || st === "answered-marked") marked++;
+        else notVisited++;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = idx + 1;
+        btn.className = `palette-btn status-${st} ${idx === examState.currentIndex ? "palette-current" : ""}`;
+        btn.addEventListener("click", () => {
+          if (examState.statuses[idx] === "not-visited") {
+            examState.statuses[idx] = "not-answered";
+          }
+          examState.currentIndex = idx;
+          renderQuestion();
+          renderPalette();
+        });
+        dom.questionPaletteGrid.appendChild(btn);
+      });
+
+      dom.statAnswered.textContent = answered;
+      dom.statNotAnswered.textContent = notAnswered;
+      dom.statMarked.textContent = marked;
+      dom.statNotVisited.textContent = notVisited;
+    }
+
+    // Action Bar Listeners
+    document.getElementById("btnSaveNext").addEventListener("click", () => {
+      const idx = examState.currentIndex;
+      if (examState.responses[idx] !== null) {
+        examState.statuses[idx] = "answered";
+      } else {
+        examState.statuses[idx] = "not-answered";
+      }
+      if (idx < QUESTION_BANK.length - 1) {
+        examState.currentIndex++;
+        if (examState.statuses[examState.currentIndex] === "not-visited") {
+          examState.statuses[examState.currentIndex] = "not-answered";
+        }
+      }
+      renderQuestion();
+      renderPalette();
+    });
+
+    document.getElementById("btnMarkReview").addEventListener("click", () => {
+      const idx = examState.currentIndex;
+      if (examState.responses[idx] !== null) {
+        examState.statuses[idx] = "answered-marked";
+      } else {
+        examState.statuses[idx] = "marked";
+      }
+      if (idx < QUESTION_BANK.length - 1) {
+        examState.currentIndex++;
+        if (examState.statuses[examState.currentIndex] === "not-visited") {
+          examState.statuses[examState.currentIndex] = "not-answered";
+        }
+      }
+      renderQuestion();
+      renderPalette();
+    });
+
+    document.getElementById("btnClearResponse").addEventListener("click", () => {
+      examState.responses[examState.currentIndex] = null;
+      examState.statuses[examState.currentIndex] = "not-answered";
+      renderQuestion();
+      renderPalette();
+    });
+
+    document.getElementById("btnPrevious").addEventListener("click", () => {
+      if (examState.currentIndex > 0) {
+        examState.currentIndex--;
+        renderQuestion();
+        renderPalette();
+      }
+    });
+
+    document.getElementById("btnFullscreen").addEventListener("click", () => {
+      if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      }
+    });
+
+    function confirmSubmit() {
+      const answeredCount = examState.responses.filter((r) => r !== null).length;
+      const unattempted = QUESTION_BANK.length - answeredCount;
+      showModal(
+        "Confirm Final Submission",
+        `<p>Are you sure you want to submit your exam?</p>
+         <div class="mt-3 bg-gray-100 p-3 rounded text-xs space-y-1">
+           <div>Total Questions: <strong>${QUESTION_BANK.length}</strong></div>
+           <div>Answered: <strong class="text-green-700">${answeredCount}</strong></div>
+           <div>Unattempted: <strong class="text-red-700">${unattempted}</strong></div>
+         </div>`,
+        [
+          { text: "Cancel", className: "px-4 py-2 text-xs font-semibold border border-gray-300 rounded bg-white hover:bg-gray-50 cursor-pointer" },
+          { text: "Yes, Submit Exam", className: "px-4 py-2 text-xs font-bold rounded bg-[#16a34a] text-white hover:bg-[#15803d] cursor-pointer", onClick: submitExam }
+        ]
+      );
+    }
+
+    document.getElementById("btnTopSubmit").addEventListener("click", confirmSubmit);
+    document.getElementById("btnSidebarSubmit").addEventListener("click", confirmSubmit);
+    dom.startForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      startExam();
+    });
+
+    /* ========================================================================
+       6. RESULT, ANALYTICS & PRINT ENGINE
+       ======================================================================== */
+    let currentReviewFilter = "all";
+
+    function submitExam() {
+      examState.isExamActive = false;
+      clearInterval(examState.timerInterval);
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+
+      const maxScore = QUESTION_BANK.length * EXAM_CONFIG.marksCorrect;
+      let correct = 0, wrong = 0, skipped = 0;
+      const topicStats = {};
+
+      QUESTION_BANK.forEach((q, idx) => {
+        if (!topicStats[q.topic]) {
+          topicStats[q.topic] = { total: 0, correct: 0, wrong: 0, skipped: 0 };
+        }
+        topicStats[q.topic].total++;
+
+        const userAns = examState.responses[idx];
+        if (userAns === null) {
+          skipped++;
+          topicStats[q.topic].skipped++;
+        } else if (userAns === q.ans) {
+          correct++;
+          topicStats[q.topic].correct++;
+        } else {
+          wrong++;
+          topicStats[q.topic].wrong++;
+        }
+      });
+
+      const totalScore = correct * EXAM_CONFIG.marksCorrect + wrong * EXAM_CONFIG.marksWrong;
+      const attempted = correct + wrong;
+      const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+      const pctScore = maxScore > 0 ? Math.round((Math.max(0, totalScore) / maxScore) * 100) : 0;
+      const timeTakenSec = Math.max(0, examState.totalSeconds - examState.secondsRemaining);
+
+      // Fill KPI Cards
+      document.getElementById("resCandidateName").textContent = examState.candidateName;
+      document.getElementById("resCandidateRoll").textContent = examState.candidateRoll;
+      document.getElementById("resTimeTaken").textContent = formatTime(timeTakenSec);
+      document.getElementById("resTotalScore").textContent = `${totalScore} / ${maxScore}`;
+      document.getElementById("resAccuracy").textContent = `${accuracy}%`;
+      document.getElementById("resCorrectCount").textContent = correct;
+      document.getElementById("resCorrectMarks").textContent = `+${correct * EXAM_CONFIG.marksCorrect} marks`;
+      document.getElementById("resWrongCount").textContent = wrong;
+      document.getElementById("resSkipCount").textContent = skipped;
+      document.getElementById("resWrongMarks").textContent = `${wrong * EXAM_CONFIG.marksWrong} marks`;
+
+      const passBadge = document.getElementById("resPassBadge");
+      if (pctScore >= EXAM_CONFIG.passingPercentage) {
+        passBadge.textContent = `Qualified (${pctScore}%)`;
+        passBadge.className = "text-[11px] font-bold mt-1 text-green-700";
+      } else {
+        passBadge.textContent = `Needs Practice (${pctScore}%)`;
+        passBadge.className = "text-[11px] font-bold mt-1 text-red-700";
+      }
+
+      // Render Topic Breakdown Table
+      const tbody = document.getElementById("topicBreakdownBody");
+      tbody.innerHTML = "";
+      Object.keys(topicStats).forEach((topic) => {
+        const s = topicStats[topic];
+        const att = s.correct + s.wrong;
+        const acc = att > 0 ? Math.round((s.correct / att) * 100) : 0;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="px-5 py-2.5 font-semibold text-gray-800">${topic}</td>
+          <td class="px-4 py-2.5 text-center">${s.total}</td>
+          <td class="px-4 py-2.5 text-center font-bold text-green-700">${s.correct}</td>
+          <td class="px-4 py-2.5 text-center font-bold text-red-700">${s.wrong}</td>
+          <td class="px-4 py-2.5 text-center text-gray-500">${s.skipped}</td>
+          <td class="px-4 py-2.5 text-right font-bold text-[#0b3d91]">${acc}%</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      currentReviewFilter = "all";
+      renderReviewList();
+
+      dom.screenExam.classList.add("hidden");
+      dom.screenResult.classList.remove("hidden");
+    }
+
+    function renderReviewList() {
+      const container = document.getElementById("reviewContainer");
+      const labels = ["A", "B", "C", "D"];
+      container.innerHTML = "";
+
+      QUESTION_BANK.forEach((q, idx) => {
+        const userAns = examState.responses[idx];
+        const status = userAns === null ? "unattempted" : userAns === q.ans ? "correct" : "incorrect";
+
+        if (currentReviewFilter !== "all" && currentReviewFilter !== status) return;
+
+        const badgeClass =
+          status === "correct"
+            ? "bg-green-100 text-green-800 border-green-300"
+            : status === "incorrect"
+            ? "bg-red-100 text-red-800 border-red-300"
+            : "bg-gray-100 text-gray-700 border-gray-300";
+
+        const badgeText =
+          status === "correct" ? "Correct (+4)" : status === "incorrect" ? "Incorrect (-1)" : "Unattempted (0)";
+
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-lg shadow border border-gray-200 p-4 sm:p-5 print-card";
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold text-[#0b3d91] bg-blue-50 px-2.5 py-0.5 rounded border border-blue-200">
+              Q${idx + 1} • ${q.topic}
+            </span>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded border ${badgeClass}">
+              ${badgeText}
+            </span>
+          </div>
+          <p class="text-sm sm:text-base font-semibold text-gray-900 mb-3">${q.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm mb-3">
+            ${q.options
+              .map((opt, oIdx) => {
+                let cls = "border-gray-200 bg-gray-50 text-gray-700";
+                if (oIdx === q.ans) cls = "border-green-500 bg-green-50 text-green-900 font-semibold";
+                else if (oIdx === userAns && userAns !== q.ans) cls = "border-red-500 bg-red-50 text-red-900 font-semibold";
+                return `<div class="p-2.5 rounded border ${cls}"><strong>${labels[oIdx]}.</strong> ${opt}</div>`;
+              })
+              .join("")}
+          </div>
+          <div class="text-xs bg-blue-50/60 border border-blue-100 rounded p-3 text-gray-700">
+            <strong class="text-[#0b3d91]">Explanation:</strong> ${q.exp}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Filter Buttons
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentReviewFilter = btn.getAttribute("data-filter");
+        document.querySelectorAll(".filter-btn").forEach((b) => {
+          b.className = "filter-btn bg-white border border-gray-300 text-gray-700 text-xs font-bold px-3.5 py-1.5 rounded cursor-pointer";
+        });
+        btn.className = "filter-btn bg-[#0b3d91] text-white text-xs font-bold px-3.5 py-1.5 rounded cursor-pointer";
+        renderReviewList();
+      });
+    });
+
+    // Print & Retake Buttons
+    document.getElementById("btnPrintResult").addEventListener("click", () => window.print());
+
+    function resetToStartScreen() {
+      examState.isExamActive = false;
+      examState.isCancelled = false;
+      clearInterval(examState.timerInterval);
+      dom.screenExam.classList.add("hidden");
+      dom.screenCancelled.classList.add("hidden");
+      dom.screenResult.classList.add("hidden");
+      dom.screenStart.classList.remove("hidden");
+      dom.securityAgreeCheckbox.checked = false;
+    }
+
+    document.getElementById("btnRetakeTest").addEventListener("click", resetToStartScreen);
+    document.getElementById("btnRestartAfterCancel").addEventListener("click", resetToStartScreen);
+  </script>
+</body>
+</html>
